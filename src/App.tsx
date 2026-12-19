@@ -1,10 +1,10 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import "./App.css";
 
 function App() {
   const [task, setTask] = useState("");
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState<string[]>([]);
 
   function addTask() {
     if (task.trim() === "") {
@@ -16,7 +16,7 @@ function App() {
     setTask("");
   }
 
-  function deleteTask(index) {
+  function deleteTask(index: number) {
     setTasks(tasks.filter((_, i) => i !== index));
   }
 
